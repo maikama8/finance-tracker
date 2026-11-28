@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:personal_finance_tracker/gen_l10n/app_localizations.dart';
 import '../../application/state/auth_provider.dart';
 import '../navigation/app_routes.dart';
+import '../theme/note_ledger_theme.dart';
 import '../widgets/social_login_buttons.dart';
 import '../widgets/auth_error_display.dart';
 
@@ -69,22 +70,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 // App logo and title
                 const Icon(
                   Icons.account_balance_wallet,
-                  size: 80,
-                  color: Colors.blue,
+                  size: 56,
+                  color: NoteColors.note,
                 ),
                 const SizedBox(height: 16),
                 Text(
                   l10n?.appTitle ?? 'Personal Finance Tracker',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                  style: Theme.of(context).textTheme.headlineSmall,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(
                   l10n?.loginSubtitle ?? 'Manage your finances securely',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Colors.grey[600],
+                        color: NoteColors.ink2,
                       ),
                   textAlign: TextAlign.center,
                 ),
@@ -122,9 +121,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     labelText: l10n?.emailOrPhone ?? 'Email or Phone Number',
                     hintText: l10n?.emailOrPhoneHint ?? 'Enter your email or phone',
                     prefixIcon: const Icon(Icons.person_outline),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
                     enabled: !authState.otpSent && !authState.isLoading,
                   ),
                   keyboardType: TextInputType.emailAddress,
@@ -149,9 +145,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       labelText: l10n?.otpCode ?? 'OTP Code',
                       hintText: l10n?.otpCodeHint ?? 'Enter 6-digit code',
                       prefixIcon: const Icon(Icons.lock_outline),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
                       enabled: !authState.isLoading,
                     ),
                     keyboardType: TextInputType.number,
@@ -170,7 +163,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   Text(
                     l10n?.otpExpiryNote ?? 'OTP expires in 5 minutes',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Colors.orange[700],
+                          color: NoteColors.over,
                         ),
                     textAlign: TextAlign.center,
                   ),
@@ -194,9 +187,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         },
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
                   ),
                   child: authState.isLoading
                       ? const SizedBox(
@@ -240,7 +230,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 Text(
                   l10n?.privacyTerms ?? 'By continuing, you agree to our Terms of Service and Privacy Policy',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Colors.grey[600],
+                        color: NoteColors.ink2,
                       ),
                   textAlign: TextAlign.center,
                 ),

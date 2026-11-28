@@ -51,7 +51,7 @@ class PaymentGatewaySelectionScreen extends ConsumerWidget {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(24),
-            color: Colors.blue[50],
+            color: const Color(0xFFD7DFC6),
             child: Column(
               children: [
                 Text(
@@ -73,9 +73,10 @@ class PaymentGatewaySelectionScreen extends ConsumerWidget {
                 Text(
                   'Amount: ${user.baseCurrency.symbol}${amount.toString()}',
                   style: const TextStyle(
+                    fontFamily: 'monospace',
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Colors.blue,
+                    color: Color(0xFF0F5136),
                   ),
                 ),
               ],
@@ -124,7 +125,7 @@ class PaymentGatewaySelectionScreen extends ConsumerWidget {
                           leading: Icon(
                             _getProviderIcon(provider.type),
                             size: 32,
-                            color: Colors.blue,
+                            color: const Color(0xFF0F5136),
                           ),
                           title: Text(
                             provider.displayName,

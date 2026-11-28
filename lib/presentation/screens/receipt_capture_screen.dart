@@ -40,7 +40,6 @@ class _ReceiptCaptureScreenState extends ConsumerState<ReceiptCaptureScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n?.captureReceipt ?? 'Capture Receipt'),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),

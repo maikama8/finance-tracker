@@ -22,8 +22,8 @@ class DashboardEmptyState extends StatelessWidget {
                 // Icon
                 Icon(
                   Icons.account_balance_wallet_outlined,
-                  size: 120,
-                  color: Colors.grey[400],
+                  size: 96,
+                  color: const Color(0xFF0F5136),
                 ),
                 const SizedBox(height: 24),
 

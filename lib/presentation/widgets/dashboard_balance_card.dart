@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:decimal/decimal.dart';
+import 'package:intl/intl.dart';
 import 'package:personal_finance_tracker/gen_l10n/app_localizations.dart';
 import '../../application/state/auth_provider.dart';
 import '../../application/state/dashboard_provider.dart';
 import '../../domain/value_objects/currency.dart';
+import '../theme/note_ledger_theme.dart';
+import 'note_chrome.dart';
 
-/// Card displaying the total balance
+/// Folded note showing the total balance from the dashboard.
 class DashboardBalanceCard extends ConsumerWidget {
   final Decimal balance;
 
@@ -20,60 +23,66 @@ class DashboardBalanceCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final user = ref.watch(currentUserProvider);
     final currencyService = ref.watch(currencyServiceProvider);
+    final currency = user?.baseCurrency ??
+        const Currency(
+          code: 'USD',
+          symbol: '\$',
+          name: 'US Dollar',
+          decimalPlaces: 2,
+        );
 
-    // Format the balance with user's base currency
     final formattedBalance = currencyService.formatAmount(
       amount: balance,
-      currency: user?.baseCurrency ?? const Currency(
-        code: 'USD',
-        symbol: '\$',
-        name: 'US Dollar',
-        decimalPlaces: 2,
-      ),
+      currency: currency,
       locale: user?.locale.toString() ?? 'en',
     );
 
-    return Card(
-      elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(24),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            colors: [
-              Theme.of(context).colorScheme.primary,
-              Theme.of(context).colorScheme.primaryContainer,
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+    return NotePanel(
+      watermark: currency.symbol,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n?.totalBalance ?? 'Total Balance',
+            style: NoteType.micro,
           ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n?.totalBalance ?? 'Total Balance',
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-              ),
+          const SizedBox(height: 6),
+          Text(
+            formattedBalance,
+            style: NoteType.money.copyWith(
+              fontSize: 40,
+              height: 1,
+              letterSpacing: -1.2,
+              fontWeight: FontWeight.w900,
             ),
-            const SizedBox(height: 8),
-            Text(
-              formattedBalance,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 36,
-                fontWeight: FontWeight.bold,
-              ),
+          ),
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsets.only(top: 10),
+            decoration: const BoxDecoration(
+              border: Border(top: BorderSide(color: NoteColors.hair)),
             ),
-          ],
-        ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    DateFormat.jm().format(DateTime.now()),
+                    style: NoteType.micro,
+                  ),
+                ),
+                Text(
+                  currency.code,
+                  style: NoteType.money.copyWith(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 1.2,
+                    color: NoteColors.ink2,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

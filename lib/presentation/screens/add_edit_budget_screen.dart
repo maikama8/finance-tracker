@@ -251,23 +251,23 @@ class _AddEditBudgetScreenState extends ConsumerState<AddEditBudgetScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.blue.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.blue.withOpacity(0.3)),
+                color: const Color(0x140F5136),
+                borderRadius: BorderRadius.circular(4),
+                border: Border.all(color: const Color(0xFF0F5136).withValues(alpha: 0.35)),
               ),
               child: Row(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.info_outline,
-                    color: Colors.blue[700],
+                    color: Color(0xFF0F5136),
                   ),
                   const SizedBox(width: 12),
-                  Expanded(
+                  const Expanded(
                     child: Text(
                       'You will receive alerts when spending reaches 80% and 100% of your budget limit.',
                       style: TextStyle(
                         fontSize: 14,
-                        color: Colors.blue[900],
+                        color: Color(0xFF12160F),
                       ),
                     ),
                   ),

@@ -6,6 +6,7 @@ import '../../domain/entities/category.dart';
 import '../../domain/value_objects/currency.dart';
 import '../../application/state/auth_provider.dart';
 import '../../application/state/dashboard_provider.dart';
+import '../theme/note_ledger_theme.dart';
 
 /// Pie chart showing monthly spending breakdown by category
 class DashboardSpendingChart extends ConsumerWidget {
@@ -45,30 +46,25 @@ class DashboardSpendingChart extends ConsumerWidget {
         PieChartSectionData(
           value: amount.toDouble(),
           title: '${percentage.toStringAsFixed(1)}%',
-          color: category?.colorValue ?? _getDefaultColor(colorIndex),
-          radius: 100,
+          color: category?.colorValue ?? NoteColors.chart[colorIndex % NoteColors.chart.length],
+          radius: 88,
           titleStyle: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+            fontFamily: 'monospace',
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            color: NoteColors.paperHi,
           ),
         ),
       );
       colorIndex++;
     });
 
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            // Pie chart
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Column(
+        children: [
             SizedBox(
-              height: 250,
+              height: 220,
               child: PieChart(
                 PieChartData(
                   sections: sections,
@@ -104,17 +100,18 @@ class DashboardSpendingChart extends ConsumerWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
-                      width: 16,
-                      height: 16,
-                      decoration: BoxDecoration(
-                        color: category?.colorValue ?? Colors.grey,
-                        shape: BoxShape.circle,
-                      ),
+                      width: 10,
+                      height: 10,
+                      color: category?.colorValue ?? NoteColors.ink3,
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      '${category?.name ?? 'Unknown'}: $formattedAmount',
-                      style: const TextStyle(fontSize: 14),
+                      '${category?.name ?? 'Unknown'}  $formattedAmount',
+                      style: const TextStyle(
+                        fontFamily: 'monospace',
+                        fontSize: 12,
+                        color: NoteColors.ink2,
+                      ),
                     ),
                   ],
                 );
@@ -122,21 +119,6 @@ class DashboardSpendingChart extends ConsumerWidget {
             ),
           ],
         ),
-      ),
     );
-  }
-
-  Color _getDefaultColor(int index) {
-    final colors = [
-      Colors.blue,
-      Colors.green,
-      Colors.orange,
-      Colors.purple,
-      Colors.red,
-      Colors.teal,
-      Colors.pink,
-      Colors.amber,
-    ];
-    return colors[index % colors.length];
   }
 }

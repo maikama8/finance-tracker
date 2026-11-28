@@ -107,7 +107,7 @@ class SpendingTrendsChart extends ConsumerWidget {
               barRods: [
                 BarChartRodData(
                   toY: amount.toDouble(),
-                  color: Colors.blue,
+                  color: const Color(0xFF0F5136),
                   width: 16,
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(4),

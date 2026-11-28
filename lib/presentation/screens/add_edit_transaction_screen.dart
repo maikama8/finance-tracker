@@ -94,7 +94,6 @@ class _AddEditTransactionScreenState extends ConsumerState<AddEditTransactionScr
               ? (l10n?.editTransaction ?? 'Edit Transaction')
               : (l10n?.addTransaction ?? 'Add Transaction'),
         ),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         actions: [
           if (isEditing)
             IconButton(

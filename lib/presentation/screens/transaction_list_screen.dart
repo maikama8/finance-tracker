@@ -6,6 +6,8 @@ import '../../domain/entities/transaction.dart';
 import '../../domain/value_objects/date_range.dart';
 import '../../application/state/transaction_list_provider.dart';
 import '../../application/state/auth_provider.dart';
+import '../theme/note_ledger_theme.dart';
+import '../widgets/note_chrome.dart';
 import 'add_edit_transaction_screen.dart';
 
 /// Transaction list screen with filtering and pull-to-refresh
@@ -42,7 +44,6 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n?.transactions ?? 'Transactions'),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         actions: [
           IconButton(
             icon: const Icon(Icons.filter_list),
@@ -168,33 +169,25 @@ class TransactionListItem extends ConsumerWidget {
       ),
       data: (category) {
         final isIncome = transaction.type == TransactionType.income;
-        final amountColor = isIncome ? Colors.green : Colors.red;
-        final amountPrefix = isIncome ? '+' : '-';
+        final amountPrefix = isIncome ? '+' : '−';
 
-        return Card(
-          margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          child: ListTile(
-            leading: CircleAvatar(
-              backgroundColor: category?.colorValue ?? Colors.grey,
-              child: Text(
-                category?.icon ?? '?',
-                style: const TextStyle(fontSize: 20),
-              ),
-            ),
-            title: Text(
-              category?.name ?? 'Unknown',
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            subtitle: Text(dateFormat.format(transaction.date)),
-            trailing: Text(
-              '$amountPrefix${transaction.currency.symbol}${transaction.amount}',
-              style: TextStyle(
-                color: amountColor,
-                fontWeight: FontWeight.bold,
-                fontSize: 16,
-              ),
-            ),
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: LedgerRow(
             onTap: onTap,
+            mark: SizedBox(
+              width: 28,
+              child: Text(
+                category?.icon ?? '·',
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 18, color: NoteColors.note),
+              ),
+            ),
+            title: category?.name ?? 'Unknown',
+            subtitle: dateFormat.format(transaction.date),
+            amount:
+                '$amountPrefix${transaction.currency.symbol}${transaction.amount}',
+            amountColor: isIncome ? NoteColors.note : NoteColors.ink,
           ),
         );
       },

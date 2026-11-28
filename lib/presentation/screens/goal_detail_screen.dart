@@ -163,7 +163,7 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
                           _buildAmountColumn(
                             'Current',
                             formattedCurrent,
-                            Colors.blue,
+                            const Color(0xFF0F5136),
                           ),
                           _buildAmountColumn(
                             'Target',
@@ -188,7 +188,7 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
                 child: ListTile(
                   leading: Icon(
                     Icons.calendar_today,
-                    color: goal.isOverdue ? Colors.red : Colors.blue,
+                    color: goal.isOverdue ? const Color(0xFF9C2A18) : const Color(0xFF0F5136),
                   ),
                   title: const Text('Deadline'),
                   subtitle: Text(_formatDate(goal.deadline)),
@@ -218,9 +218,9 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
                         locale: user.locale.toString(),
                       );
                       return Card(
-                        color: Colors.blue[50],
+                        color: const Color(0x140F5136),
                         child: ListTile(
-                          leading: const Icon(Icons.lightbulb, color: Colors.blue),
+                          leading: const Icon(Icons.lightbulb, color: Color(0xFF0F5136)),
                           title: const Text('Suggested Contribution'),
                           subtitle: Text(
                             'Based on your ${_formatFrequency(goal.reminderFrequency ?? ReminderFrequency.monthly)} reminder',
@@ -230,7 +230,7 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
                             style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: Colors.blue,
+                              color: Color(0xFF0F5136),
                             ),
                           ),
                         ),
@@ -263,7 +263,7 @@ class _GoalDetailScreenState extends ConsumerState<GoalDetailScreen> {
                 child: ListTile(
                   leading: Icon(
                     goal.reminderEnabled ? Icons.notifications_active : Icons.notifications_off,
-                    color: goal.reminderEnabled ? Colors.blue : Colors.grey,
+                    color: goal.reminderEnabled ? const Color(0xFF0F5136) : const Color(0xFF5A644F),
                   ),
                   title: const Text('Reminders'),
                   subtitle: Text(

@@ -5,8 +5,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:personal_finance_tracker/gen_l10n/app_localizations.dart';
-import 'presentation/screens/login_screen.dart';
-import 'presentation/screens/dashboard_screen.dart';
+import 'presentation/theme/note_ledger_theme.dart';
 import 'presentation/navigation/app_routes.dart';
 import 'presentation/navigation/route_generator.dart';
 import 'presentation/widgets/error_boundary.dart';
@@ -93,10 +92,7 @@ class PersonalFinanceTrackerApp extends ConsumerWidget {
         ],
         // Set the current locale
         locale: locale,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-          useMaterial3: true,
-        ),
+        theme: NoteLedgerTheme.light(),
         // Use named routes with route generator
         initialRoute: currentUser == null ? AppRoutes.login : AppRoutes.dashboard,
         onGenerateRoute: RouteGenerator.generateRoute,

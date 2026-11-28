@@ -191,7 +191,7 @@ class SpendingByCategoryChart extends ConsumerWidget {
 
   Color _getColor(int index) {
     final colors = [
-      Colors.blue,
+      const Color(0xFF0F5136),
       Colors.green,
       Colors.orange,
       Colors.purple,

@@ -123,7 +123,7 @@ class InsightsList extends ConsumerWidget {
         break;
       case InsightType.goalProgress:
         icon = Icons.flag;
-        color = Colors.blue;
+        color = const Color(0xFF0F5136);
         break;
     }
 

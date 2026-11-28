@@ -77,7 +77,7 @@ class GoalProgressChart extends StatelessWidget {
                   LinearProgressIndicator(
                     value: (timeProgress / 100).clamp(0.0, 1.0),
                     backgroundColor: Colors.grey[300],
-                    valueColor: const AlwaysStoppedAnimation<Color>(Colors.blue),
+                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF0F5136)),
                     minHeight: 8,
                   ),
                   const SizedBox(height: 4),

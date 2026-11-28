@@ -128,7 +128,7 @@ class _ErrorBoundaryState extends State<ErrorBoundary> {
   Color _getErrorColor(ErrorSeverity severity) {
     switch (severity) {
       case ErrorSeverity.info:
-        return Colors.blue;
+        return const Color(0xFF0F5136);
       case ErrorSeverity.warning:
         return Colors.orange;
       case ErrorSeverity.error:

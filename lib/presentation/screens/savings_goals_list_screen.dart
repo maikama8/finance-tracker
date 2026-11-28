@@ -133,8 +133,8 @@ class SavingsGoalsListScreen extends ConsumerWidget {
         children: [
           Icon(
             Icons.savings_outlined,
-            size: 100,
-            color: Colors.grey[400],
+            size: 88,
+            color: const Color(0xFF0F5136),
           ),
           const SizedBox(height: 16),
           Text(
@@ -181,7 +181,7 @@ class SavingsGoalsListScreen extends ConsumerWidget {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            style: TextButton.styleFrom(foregroundColor: const Color(0xFF9C2A18)),
             child: const Text('Delete'),
           ),
         ],

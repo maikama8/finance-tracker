@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/entities/savings_goal.dart';
 import '../../application/state/auth_provider.dart';
 import '../../application/state/dashboard_provider.dart';
+import '../theme/note_ledger_theme.dart';
+import 'note_chrome.dart';
 
 /// Card widget displaying a savings goal with progress circle and actions
 class SavingsGoalCard extends ConsumerWidget {
@@ -42,47 +44,15 @@ class SavingsGoalCard extends ConsumerWidget {
     );
 
     return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
             children: [
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Progress circle
-                  SizedBox(
-                    width: 80,
-                    height: 80,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        CircularProgressIndicator(
-                          value: progressValue,
-                          strokeWidth: 8,
-                          backgroundColor: Colors.grey[300],
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                            _getProgressColor(progressPercentage),
-                          ),
-                        ),
-                        Text(
-                          '${progressPercentage.toStringAsFixed(0)}%',
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-
-                  // Goal details
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,57 +62,48 @@ class SavingsGoalCard extends ConsumerWidget {
                             Expanded(
                               child: Text(
                                 goal.name,
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                                style: Theme.of(context).textTheme.titleLarge,
                               ),
                             ),
                             if (goal.isCompleted)
                               const Icon(
                                 Icons.check_circle,
-                                color: Colors.green,
-                                size: 24,
+                                color: NoteColors.note,
+                                size: 22,
                               ),
                             if (goal.isOverdue)
                               const Icon(
                                 Icons.warning,
-                                color: Colors.orange,
-                                size: 24,
+                                color: NoteColors.over,
+                                size: 22,
                               ),
                           ],
                         ),
                         const SizedBox(height: 4),
                         Text(
                           '$formattedCurrent of $formattedTarget',
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey[600],
-                          ),
+                          style: const TextStyle(fontSize: 12, color: NoteColors.ink2),
                         ),
                         const SizedBox(height: 4),
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.calendar_today,
-                              size: 12,
-                              color: Colors.grey[500],
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              'Deadline: ${_formatDate(goal.deadline)}',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.grey[500],
-                              ),
-                            ),
-                          ],
+                        Text(
+                          'Deadline: ${_formatDate(goal.deadline)}',
+                          style: const TextStyle(fontSize: 12, color: NoteColors.ink2),
                         ),
                       ],
                     ),
                   ),
+                  Text(
+                    '${progressPercentage.toStringAsFixed(0)}%',
+                    style: NoteType.money.copyWith(
+                      fontSize: 28,
+                      height: 1,
+                      color: NoteColors.note,
+                    ),
+                  ),
                 ],
               ),
+              const SizedBox(height: 12),
+              RuledMeter(greenFraction: progressValue, ticks: true),
               const SizedBox(height: 12),
               // Action buttons
               Row(
@@ -166,7 +127,7 @@ class SavingsGoalCard extends ConsumerWidget {
                       icon: const Icon(Icons.delete, size: 18),
                       label: const Text('Delete'),
                       style: TextButton.styleFrom(
-                        foregroundColor: Colors.red,
+                        foregroundColor: NoteColors.over,
                       ),
                     ),
                 ],
@@ -176,20 +137,6 @@ class SavingsGoalCard extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  Color _getProgressColor(double percentage) {
-    if (percentage >= 100) {
-      return Colors.green;
-    } else if (percentage >= 75) {
-      return Colors.lightGreen;
-    } else if (percentage >= 50) {
-      return Colors.orange;
-    } else if (percentage >= 25) {
-      return Colors.deepOrange;
-    } else {
-      return Colors.red;
-    }
   }
 
   String _formatDate(DateTime date) {

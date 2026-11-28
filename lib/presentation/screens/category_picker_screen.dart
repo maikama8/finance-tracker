@@ -33,7 +33,6 @@ class CategoryPickerScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n?.selectCategory ?? 'Select Category'),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
       body: categoryTreeAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),

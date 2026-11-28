@@ -25,7 +25,7 @@ class _CreateCategoryScreenState extends ConsumerState<CreateCategoryScreen> {
   final _nameController = TextEditingController();
   
   String _selectedIcon = '📁';
-  Color _selectedColor = Colors.blue;
+  Color _selectedColor = const Color(0xFF0F5136);
   bool _isLoading = false;
 
   // Common icons for categories
@@ -77,7 +77,6 @@ class _CreateCategoryScreenState extends ConsumerState<CreateCategoryScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n?.createCategory ?? 'Create Category'),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
@@ -237,17 +236,17 @@ class _CreateCategoryScreenState extends ConsumerState<CreateCategoryScreen> {
               // Parent Category Info (if applicable)
               if (widget.parentCategory != null)
                 Card(
-                  color: Colors.blue[50],
+                  color: const Color(0x140F5136),
                   child: Padding(
                     padding: const EdgeInsets.all(12.0),
                     child: Row(
                       children: [
-                        const Icon(Icons.info_outline, color: Colors.blue),
+                        const Icon(Icons.info_outline, color: Color(0xFF0F5136)),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             '${l10n?.subcategoryOf ?? 'Subcategory of'}: ${widget.parentCategory!.name}',
-                            style: const TextStyle(color: Colors.blue),
+                            style: const TextStyle(color: Color(0xFF12160F)),
                           ),
                         ),
                       ],

@@ -5,7 +5,9 @@ import '../../domain/entities/category.dart';
 import '../../application/state/auth_provider.dart';
 import '../../application/state/budget_provider.dart';
 import '../../application/state/dashboard_provider.dart';
+import '../theme/note_ledger_theme.dart';
 import '../widgets/budget_alert_banner.dart';
+import '../widgets/note_chrome.dart';
 import 'add_edit_budget_screen.dart';
 
 /// Screen displaying all budgets with spending progress bars
@@ -142,8 +144,8 @@ class BudgetsListScreen extends ConsumerWidget {
         children: [
           Icon(
             Icons.account_balance_wallet_outlined,
-            size: 100,
-            color: Colors.grey[400],
+            size: 88,
+            color: const Color(0xFF0F5136),
           ),
           const SizedBox(height: 16),
           Text(
@@ -195,7 +197,7 @@ class BudgetsListScreen extends ConsumerWidget {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            style: TextButton.styleFrom(foregroundColor: const Color(0xFF9C2A18)),
             child: const Text('Delete'),
           ),
         ],
@@ -221,20 +223,26 @@ class _BudgetCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final percentage = budget.percentageUsed.toDouble();
-    final percentageDisplay = percentage > 100 ? 100.0 : percentage;
-    
-    // Determine color based on budget status
-    Color progressColor;
-    if (budget.isOverLimit) {
-      progressColor = Colors.red;
-    } else if (budget.isNearLimit) {
-      progressColor = Colors.orange;
-    } else {
-      progressColor = Colors.green;
+    final spent = budget.currentSpending.toDouble();
+    final limit = budget.monthlyLimit.toDouble();
+    final symbol = budget.currency.symbol;
+    final places = budget.currency.decimalPlaces;
+    String money(double value) => '$symbol${value.toStringAsFixed(places)}';
+
+    final progressColor = budget.isOverLimit
+        ? NoteColors.over
+        : (budget.isNearLimit ? NoteColors.ink2 : NoteColors.note);
+
+    double green = 0;
+    double overFraction = 0;
+    if (limit > 0 && spent <= limit) {
+      green = spent / limit;
+    } else if (spent > 0 && limit > 0) {
+      green = (limit / spent).clamp(0.0, 1.0);
+      overFraction = 1 - green;
     }
 
     return Card(
-      elevation: 2,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -265,7 +273,7 @@ class _BudgetCard extends StatelessWidget {
                         '${budget.month}/${budget.year}',
                         style: TextStyle(
                           fontSize: 14,
-                          color: Colors.grey[600],
+                          color: NoteColors.ink2,
                         ),
                       ),
                     ],
@@ -294,9 +302,9 @@ class _BudgetCard extends StatelessWidget {
                       value: 'delete',
                       child: Row(
                         children: [
-                          Icon(Icons.delete, size: 20, color: Colors.red),
+                          Icon(Icons.delete, size: 20, color: NoteColors.over),
                           SizedBox(width: 8),
-                          Text('Delete', style: TextStyle(color: Colors.red)),
+                          Text('Delete', style: TextStyle(color: NoteColors.over)),
                         ],
                       ),
                     ),
@@ -305,17 +313,20 @@ class _BudgetCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-
-            // Progress bar
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: LinearProgressIndicator(
-                value: percentageDisplay / 100,
-                minHeight: 12,
-                backgroundColor: Colors.grey[200],
-                valueColor: AlwaysStoppedAnimation<Color>(progressColor),
+            if (budget.isOverLimit)
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  '${money((budget.currentSpending - budget.monthlyLimit).toDouble())} over',
+                  style: NoteType.money.copyWith(fontSize: 18, color: NoteColors.over),
+                ),
               ),
+            RuledMeter(
+              greenFraction: green,
+              overFraction: overFraction,
+              markerLabel: budget.isOverLimit ? money(limit) : null,
             ),
+            MeterLegend(start: money(0), end: money(spent)),
             const SizedBox(height: 12),
 
             // Spending details
@@ -327,9 +338,9 @@ class _BudgetCard extends StatelessWidget {
                   children: [
                     Text(
                       'Spent',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12,
-                        color: Colors.grey[600],
+                        color: NoteColors.ink2,
                       ),
                     ),
                     Text(
@@ -346,9 +357,9 @@ class _BudgetCard extends StatelessWidget {
                   children: [
                     Text(
                       'Percentage',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12,
-                        color: Colors.grey[600],
+                        color: NoteColors.ink2,
                       ),
                     ),
                     Text(
@@ -366,9 +377,9 @@ class _BudgetCard extends StatelessWidget {
                   children: [
                     Text(
                       'Limit',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12,
-                        color: Colors.grey[600],
+                        color: NoteColors.ink2,
                       ),
                     ),
                     Text(
@@ -392,12 +403,10 @@ class _BudgetCard extends StatelessWidget {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: budget.isOverLimit
-                      ? Colors.red.withOpacity(0.1)
-                      : Colors.orange.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  color: budget.isOverLimit ? NoteColors.overTint : NoteColors.paperLo,
+                  borderRadius: BorderRadius.circular(4),
                   border: Border.all(
-                    color: budget.isOverLimit ? Colors.red : Colors.orange,
+                    color: budget.isOverLimit ? NoteColors.over : NoteColors.hairStrong,
                     width: 1,
                   ),
                 ),
@@ -408,7 +417,7 @@ class _BudgetCard extends StatelessWidget {
                           ? Icons.error_outline
                           : Icons.warning_amber_outlined,
                       size: 20,
-                      color: budget.isOverLimit ? Colors.red : Colors.orange,
+                      color: progressColor,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -418,7 +427,7 @@ class _BudgetCard extends StatelessWidget {
                             : 'Approaching budget limit',
                         style: TextStyle(
                           fontSize: 14,
-                          color: budget.isOverLimit ? Colors.red : Colors.orange,
+                          color: progressColor,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
